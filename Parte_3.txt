@@ -1,0 +1,51 @@
+
+
+Parte 3: Discusión en equipo
+¿Qué es un ORM?
+
+Un ORM (Object Relational Mapper) permite interactuar con bases de datos usando objetos en lugar de consultas SQL.
+Ejemplo: Producto.findAll() en lugar de SELECT * FROM productos;
+
+Ventajas:
+
+    Simplifica el código y lo hace más legible.
+
+    Evita errores de sintaxis SQL.
+
+    Facilita la migración entre bases de datos.
+
+    Maneja la seguridad ante inyecciones SQL.
+
+Desventajas:
+
+    Puede ser más lento que SQL directo.
+
+    A veces limita operaciones complejas.
+
+    Requiere aprender su propia sintaxis.
+
+¿Qué es un modelo en Sequelize?
+
+Un modelo representa una tabla en la base de datos.
+Cada instancia del modelo corresponde a una fila.
+Ejemplo: Producto → tabla Productos.
+
+¿Qué son las relaciones entre modelos?
+
+Son vínculos entre tablas.
+Ejemplo:
+
+    Uno a muchos: Categoria.hasMany(Producto)
+
+    Muchos a muchos: Producto.belongsToMany(Pedido, { through: 'PedidoProducto' })
+
+Sequelize gestiona automáticamente las claves foráneas y las uniones.
+
+Tipos de datos del modelo:
+
+| Atributo      | Tipo de dato | Motivo                    |
+| ------------- | ------------ | ------------------------- |
+| `nombre`      | `STRING`     | Texto corto identificador |
+| `descripcion` | `TEXT`       | Texto largo opcional      |
+| `precio`      | `FLOAT`      | Números decimales         |
+| `cantidad`    | `INTEGER`    | Valores enteros (stock)   |
